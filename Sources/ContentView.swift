@@ -509,13 +509,16 @@ struct FOVView: View {
                     Text("درجة").font(.system(size: 12)).foregroundStyle(Palette.muted)
                 }
             }
-            .gesture(
-                DragGesture(minimumDistance: 0).onChanged { g in
-                    let angle = atan2(g.location.y - 115, g.location.x - 115) * 180 / .pi + 90
-                    let norm = angle < 0 ? angle + 360 : angle
-                    state.fov = min(max(40 + norm / 360 * 100, 40), 140)
-                }
-            )
+         .gesture(
+    DragGesture(minimumDistance: 0).onChanged { g in
+        let dx = Double(g.location.x) - 115.0
+        let dy = Double(g.location.y) - 115.0
+        let angle = atan2(dy, dx) * 180.0 / .pi + 90.0
+        let norm = angle < 0 ? angle + 360.0 : angle
+        state.fov = min(max(40.0 + norm / 360.0 * 100.0, 40.0), 140.0)
+    }
+)
+
 
             HStack(spacing: 30) {
                 stepButton("minus", -1)
