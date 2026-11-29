@@ -1,0 +1,38 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project FFExternal.xcodeproj -target FFExternal \
+            -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$PWD/out" build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R out/FFExternal.app Payload/FFExternal.app
+          zip -qry FFExternal.ipa Payload
+          ls -lh FFExternal.ipa
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: FF External build ${{ github.run_number }}
+          files: FFExternal.ipa
+          fail_on_unmatched_files: true
