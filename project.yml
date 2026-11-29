@@ -1,0 +1,31 @@
+name: FFExternal
+options:
+  bundleIdPrefix: com.venice
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  FFExternal:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: FF External
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        CFBundleDevelopmentRegion: ar
+        CFBundleLocalizations: [ar, en]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.venice.ffexternal
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Manual
